@@ -1,0 +1,4 @@
+name,method,generations,train_minutes,dev_accuracy,mean_answer_tokens
+base,base,0,0,0.16,247.20
+dpo_main,DPO,2000,7.850883,0.24,
+grpo_resumed,GRPO,2152,75.707867,0.23,
