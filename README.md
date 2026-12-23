@@ -1,6 +1,6 @@
 # HW04 — DPO и GRPO
 
-Илья Олегович Яковенко. Группа: уточняется.
+Яковенко Илья Олегович. Группа: М05-512д.
 
 [Задание и данные курса](https://github.com/Dustin-RS/LLM_MIPT/tree/mipt_26f/homeworks/hw04_dpo_grpo).
 [Релиз адаптеров DPO и GRPO](https://github.com/IlyaYakovenko/LLM_MIPT_HW04/releases).
