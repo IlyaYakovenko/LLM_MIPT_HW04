@@ -7,3 +7,16 @@ def read_jsonl(path):
         return [json.loads(line) for line in source if line.strip()]
 def prompt_for(question):
     return PROMPT.format(question=question)
+
+
+def load_model(adapter="none"):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, padding_side="left")
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    model = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.float32, device_map="auto")
+    if adapter.lower() != "none":
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, adapter)
+    return model.eval(), tokenizer
